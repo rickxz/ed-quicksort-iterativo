@@ -1,5 +1,17 @@
 // Herick Victor Rodrigues | SC3038904
 
+/*
+1. Por que usar uma pilha para substituir a recursão?
+
+Porque utilizando uma pilha nós assumimos o controle de algo que o programa originalmente tomava conta automaticamente ao utilizar a abordagem recursiva. Dessa maneira, temos mais liberdade para definir os limites que acharmos apropriados para a solução do problema, como o tamanho da pilha etc.
+
+2. A estratégia descrita faz sentido? Ela foi implementada?
+
+Faz sentido e foi implementada. Na recursão as duas partições são tratadas na ordem em que as chamadas aparecem, então se o pivô cair sempre perto de uma das pontas a pilha de execução chega a O(N) níveis. Na versão iterativa empilhamos a partição maior primeiro e a menor depois, e como a menor fica no topo ela é a próxima a ser processada.
+
+Cada partição menor tem no máximo metade do tamanho da partição que estava abaixo dela na pilha, então só dá para descer O(log N) vezes e a pilha guarda no máximo O(log N) intervalos. Partições com menos de dois elementos já estão ordenadas e nem chegam a ser empilhadas, e por isso a pilha é criada com capacidade proporcional a log N em vez de N.
+*/
+
 #include<stdio.h>
 #include<stdlib.h>
 #include"stack.h"
