@@ -1,6 +1,7 @@
 // Herick Victor Rodrigues | SC3038904
 
 #include<stdio.h>
+#include<stdlib.h>
 #include"stack.h"
 
 void swap(int *a, int *b) {
@@ -52,14 +53,35 @@ int quick_sort(int *vetor, int n) {
 int main(int argc, char const *argv[]) {
     (void) argc;
     (void) argv;
-    int vetor[] = {5, 2, 8, 1, 0, 3};
-    int n = 6;
-    if (!quick_sort(vetor, n)) {
+    int n;
+    if (scanf("%d", &n) != 1 || n < 0) {
+        return 1;
+    }
+    if (n == 0) {
+        printf("\n");
+        return 0;
+    }
+    int *vetor = malloc(sizeof(int) * n);
+    if (vetor == NULL) {
         return 1;
     }
     for (int i = 0; i < n; i++) {
-        printf("%d ", vetor[i]);
+        if (scanf("%d", &vetor[i]) != 1) {
+            free(vetor);
+            return 1;
+        }
+    }
+    if (!quick_sort(vetor, n)) {
+        free(vetor);
+        return 1;
+    }
+    for (int i = 0; i < n; i++) {
+        if (i > 0) {
+            printf(" ");
+        }
+        printf("%d", vetor[i]);
     }
     printf("\n");
+    free(vetor);
     return 0;
 }
