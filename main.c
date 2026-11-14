@@ -43,7 +43,6 @@ int quick_sort(int *vetor, int n) {
         pop(pilha, &fim);
         pop(pilha, &inicio);
         int indice_pivo = partition(vetor, inicio, fim);
-        printf("debug: [%d, %d] pivo em %d\n", inicio, fim, indice_pivo);
         ok = push_range(pilha, inicio, indice_pivo - 1) && push_range(pilha, indice_pivo + 1, fim);
     }
     destroy(pilha);
