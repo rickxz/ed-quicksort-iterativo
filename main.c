@@ -30,11 +30,30 @@ int push_range(t_stack *pilha, int inicio, int fim) {
     return push(pilha, inicio) && push(pilha, fim);
 }
 
+// a maior vai primeiro para a menor ficar no topo e ser processada antes, o que mantém a pilha em O(log N)
+int push_partitions(t_stack *pilha, int inicio, int indice_pivo, int fim) {
+    int tamanho_esquerda = indice_pivo - inicio;
+    int tamanho_direita = fim - indice_pivo;
+    if (tamanho_esquerda > tamanho_direita) {
+        return push_range(pilha, inicio, indice_pivo - 1) && push_range(pilha, indice_pivo + 1, fim);
+    }
+    return push_range(pilha, indice_pivo + 1, fim) && push_range(pilha, inicio, indice_pivo - 1);
+}
+
+int stack_capacity(int n) {
+    int niveis = 2;
+    while (n > 1) {
+        n /= 2;
+        niveis++;
+    }
+    return 2 * niveis;
+}
+
 int quick_sort(int *vetor, int n) {
     if (n < 2) {
         return 1;
     }
-    t_stack *pilha = create_stack(2 * n);
+    t_stack *pilha = create_stack(stack_capacity(n));
     if (pilha == NULL) {
         return 0;
     }
@@ -44,12 +63,11 @@ int quick_sort(int *vetor, int n) {
         pop(pilha, &fim);
         pop(pilha, &inicio);
         int indice_pivo = partition(vetor, inicio, fim);
-        ok = push_range(pilha, inicio, indice_pivo - 1) && push_range(pilha, indice_pivo + 1, fim);
+        ok = push_partitions(pilha, inicio, indice_pivo, fim);
     }
     destroy(pilha);
     return ok;
 }
-
 
 int read_array(int *vetor, int n) {
     for (int i = 0; i < n; i++) {
